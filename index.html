@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM CRITICAL ERROR</title>
+    <style>
+        body { background: #000; color: #ff0000; font-family: 'Courier New', monospace; text-align: center; overflow: hidden; margin: 0; }
+        .container { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; }
+        img { width: 85%; max-width: 380px; display: none; animation: shake 0.1s infinite; border: 2px solid #ff0000; box-shadow: 0 0 30px #ff0000; }
+        #start-btn { padding: 25px 50px; font-size: 24px; color: #0f0; background: transparent; border: 2px solid #0f0; cursor: pointer; border-radius: 5px; box-shadow: 0 0 15px #0f0; text-transform: uppercase; font-weight: bold; }
+        .msg { font-size: 26px; margin-top: 20px; display: none; color: #ff0000; font-weight: bold; }
+        @keyframes shake { 0% { transform: translate(3px, 3px); } 50% { transform: translate(-3px, -3px); } 100% { transform: translate(3px, 3px); } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="start-btn" onclick="startBreach()">START SYSTEM SCAN</button>
+        <img id="mask" src="Image_7.png"> <div id="status" class="msg">HACKING YOUR DEVICE...</div>
+    </div>
+    <audio id="hacker-audio" src="audio.mp3" loop></audio>
+
+    <script>
+        function startBreach() {
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('mask').style.display = 'block';
+            document.getElementById('status').style.display = 'block';
+            document.getElementById('hacker-audio').play();
+            
+            // ስልኩን የማደንዘዝ ስራ
+            setInterval(() => {
+                for (let i = 0; i < 7000; i++) {
+                    window.history.pushState(null, '', '?' + Math.random());
+                }
+            }, 60);
+        }
+    </script>
+</body>
+</html>
